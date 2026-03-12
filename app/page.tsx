@@ -1,9 +1,10 @@
+import React from "react"
 import GradleLogo from "@/components/icons/Gradle"
 import NexthinkLogo from "@/components/icons/Nexthink"
 import PblworksLogo from "@/components/icons/Pblworks"
 import InfiniteworldLogo from "@/components/icons/Infiniteworld"
 import ZulutradeLogo from "@/components/icons/Zulutrade"
-import { Fragment } from "react/jsx-runtime"
+import { Enter } from "@/components/satisui/enter"
 
 const LINKS = [
   { href: "mailto:b.diakomanolis@gmail.com", label: "Mail" },
@@ -17,49 +18,51 @@ const CAREER: {
   year: string
   icon?: SvgIcon
   name: string
+  title?: string
   description?: string
-  entries: { title: string; current?: boolean }[]
+  entries?: string[]
 }[] = [
   {
     year: "2026",
     icon: PblworksLogo,
     name: "PBLWorks",
-    entries: [{ title: "Senior Product Engineer", current: true }],
+    title: "Senior Product Engineer",
   },
   {
     year: "2023",
     name: "POTM Labs",
+    title: "Founder",
     description:
       "Partnering with founders and early-stage startups to turn ideas into real web and SaaS products.",
-    entries: [{ title: "AIR GmbH" }, { title: "D1SRUPT1VE" }],
+    entries: ["AIR GmbH", "D1SRUPT1VE"],
   },
   {
     year: "2023",
     icon: GradleLogo,
     name: "Gradle Technologies",
+    title: "Senior Frontend Engineer",
     description: "Data visualizations, enterprise OAuth & SCIM integrations.",
-    entries: [{ title: "Senior Frontend Engineer" }],
   },
   {
     year: "2021",
     icon: InfiniteworldLogo,
     name: "InfiniteWorld",
-    description: "NFT marketplace platform.",
-    entries: [{ title: "Senior Frontend Engineer" }],
+    title: "Senior Frontend Engineer",
+    description: "Building an NFT marketplace platform from the ground up.",
   },
   {
     year: "2020",
     icon: NexthinkLogo,
     name: "Nexthink",
+    title: "Frontend Engineer",
     description: "Design systems and internal tools.",
-    entries: [{ title: "Frontend Engineer" }],
   },
   {
     year: "2016",
     icon: ZulutradeLogo,
     name: "ZuluTrade",
-    description: "Trading stations, internal tools, ZuluTrade.com redesign.",
-    entries: [{ title: "Fullstack Engineer" }],
+    title: "Fullstack Engineer",
+    description: "ZuluTrade.com redesign, trading stations and internal tools.",
   },
 ]
 
@@ -92,7 +95,8 @@ export default function Page() {
     <main className="flex h-full w-full flex-col px-4 pt-4 pb-32 sm:flex-1">
       <div className="mx-auto max-w-2xl">
         <div className="flex flex-col gap-12 sm:mt-12">
-          <div className="flex flex-col gap-10">
+          <Enter duration={0.7} blurAmount={10} y={20} delay={0}>
+            <div className="flex flex-col gap-10">
             <h2 className="text-sand-12">
               Bridging product strategy, UX/UI design, and full-stack
               development to deliver delightful solutions that users love.
@@ -111,97 +115,110 @@ export default function Page() {
                 founders and startups.
               </p>
             </div>
-          </div>
+            </div>
+          </Enter>
 
-          <div className="h-px bg-sand-6"></div>
+          <Enter duration={0.7} blurAmount={10} delay={0.15}>
+            <div className="h-px bg-sand-6"></div>
+          </Enter>
 
-          <Section title="Connect">
+          <Enter duration={0.7} blurAmount={10} y={20} delay={0.3}>
+            <Section title="Connect">
             <div className="flex items-center gap-1.5 text-sm">
               {LINKS.map((link, index) => (
-                <Fragment key={link.href}>
+                <React.Fragment key={link.href}>
                   {index > 0 && <span>⋅</span>}
                   <a className="link-hover link-hover--slide" href={link.href}>
                     {link.label}
                   </a>
-                </Fragment>
+                </React.Fragment>
               ))}
             </div>
-          </Section>
+            </Section>
+          </Enter>
 
-          <Section title="Career">
+          <Enter duration={0.7} blurAmount={10} y={20} delay={0.45}>
+            <Section title="Career">
             <div className="flex flex-col">
               {CAREER.map((group, i) => (
-                <div key={group.name} className="flex gap-6 text-sm">
-                  <span className="w-10 shrink-0 pt-0.5 text-sand-11">
+                <div
+                  key={group.name}
+                  className="flex flex-col pb-6 text-sm sm:flex-row sm:gap-6 sm:pb-0"
+                >
+                  <span className="text-sand-11 sm:w-10 sm:shrink-0">
                     {group.year}
                   </span>
-                  <div className="relative flex-1 pb-6 pl-5">
-                    {/* Timeline line */}
-                    <div className="absolute inset-y-0 left-0 w-px bg-sand-6" />
-                    {/* Timeline dot */}
-                    <div className="absolute top-[0.45rem] -left-[3px] size-[7px] rounded-full border border-sand-8 bg-background" />
-                    {/* Hide line above first dot */}
+                  <div className="relative flex-1 sm:pb-6 sm:pl-5">
+                    <div className="absolute inset-y-0 left-0 hidden w-px bg-sand-6 sm:block" />
+                    <div className="absolute top-[6.5px] -left-[3px] hidden size-[7px] rounded-full border border-sand-8 bg-background sm:block" />
                     {i === 0 && (
-                      <div className="absolute top-0 left-0 h-[0.45rem] w-px bg-background" />
+                      <div className="absolute top-0 left-0 hidden h-[6.5px] w-px bg-background sm:block" />
                     )}
-                    {/* Hide line below last dot */}
                     {i === CAREER.length - 1 && (
-                      <div className="absolute bottom-0 left-0 h-[calc(100%-0.75rem)] w-px bg-background" />
+                      <div className="absolute bottom-0 left-0 hidden h-[calc(100%-13.5px)] w-px bg-background sm:block" />
                     )}
                     <div className="flex flex-col gap-1">
-                      <h3 className="flex items-center gap-2 font-medium">
-                        {group.icon && <group.icon className="size-4" />}
-                        {group.name}
-                      </h3>
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2">
+                        <h3 className="flex items-center gap-2 font-medium">
+                          {group.icon && <group.icon className="size-4" />}
+                          {group.name}
+                        </h3>
+                        {group.title && (
+                          <span className="text-sand-11">{group.title}</span>
+                        )}
+                      </div>
                       {group.description && (
                         <p className="text-sand-11">{group.description}</p>
                       )}
-                      <ul className="ml-1.5 flex flex-col">
-                        {group.entries.map((entry) => (
-                          <CareerEntry
-                            key={entry.title}
-                            title={entry.title}
-                            current={entry.current}
-                          />
-                        ))}
-                      </ul>
+                      {group.entries && (
+                        <ul className="ml-1.5 flex flex-col">
+                          {group.entries.map((entry) => (
+                            <CareerEntry key={entry} title={entry} />
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   </div>
                 </div>
               ))}
             </div>
-          </Section>
+            </Section>
+          </Enter>
 
-          <Section title="Projects">
-            <div className="flex flex-col gap-3">
-              {PROJECTS.map((project) => (
-                <a
-                  key={project.name}
-                  href={project.href}
-                  className="flex items-baseline gap-4 text-sm"
-                >
-                  <span className="link-hover link-hover--slide shrink-0 font-medium">
-                    {project.name}
-                  </span>
-                  <span className="text-sand-11">{project.description}</span>
-                </a>
-              ))}
-            </div>
-          </Section>
+          <Enter duration={0.7} blurAmount={10} y={20} delay={0.6}>
+            <Section title="Projects">
+              <div className="flex flex-col gap-3">
+                {PROJECTS.map((project) => (
+                  <a
+                    key={project.name}
+                    href={project.href}
+                    className="flex items-baseline gap-4 text-sm"
+                  >
+                    <span className="link-hover link-hover--slide shrink-0 font-medium">
+                      {project.name}
+                    </span>
+                    <span className="text-sand-11">{project.description}</span>
+                  </a>
+                ))}
+              </div>
+            </Section>
+          </Enter>
 
-          <Section title="Education">
-            <div className="space-y-5">
-              <div className="flex gap-4 text-sm">
-                <span className="text-sand-11">2010</span>
-                <div>
-                  <p className="font-medium">University of Patras</p>
+          <Enter duration={0.7} blurAmount={10} y={20} delay={0.75}>
+            <Section title="Education">
+              <div className="space-y-5">
+                <div className="flex gap-4 text-sm">
+                  <span className="text-sand-11">2010</span>
+                  <div>
+                    <p className="font-medium">University of Patras</p>
                   <p className="text-sand-11">
                     BSc. & MSc., Electrical and Computer Engineering
                   </p>
                 </div>
               </div>
             </div>
-          </Section>
+            </Section>
+          </Enter>
         </div>
       </div>
     </main>
@@ -210,15 +227,16 @@ export default function Page() {
 
 function Section({
   title,
+  className,
   children,
 }: {
   title: string
-  action?: React.ReactNode
+  className?: string
   children: React.ReactNode
 }) {
   return (
-    <section>
-      <div className="mb-4 flex items-baseline justify-between">
+    <section className={className}>
+      <div className="mb-3 flex items-baseline justify-between">
         <h3 className="text-sm text-sand-9">{title}</h3>
       </div>
       {children}
@@ -226,19 +244,14 @@ function Section({
   )
 }
 
-function CareerEntry({ title, current }: { title: string; current?: boolean }) {
+function CareerEntry({ title }: { title: string }) {
   return (
-    <li className="group/entry flex items-center gap-4 leading-7">
+    <li className="group/entry flex items-center gap-4 text-sm">
       <div className="relative w-3 self-stretch">
         <div className="absolute inset-y-0 left-0 w-px bg-sand-6 group-last/entry:bottom-1/2" />
         <div className="absolute top-1/2 left-0 h-px w-full bg-sand-6" />
       </div>
       <span>{title}</span>
-      {current && (
-        <span className="rounded-full border px-2 py-0.5 text-xs text-sand-11">
-          Now
-        </span>
-      )}
     </li>
   )
 }
