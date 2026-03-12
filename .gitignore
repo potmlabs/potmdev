@@ -18,6 +18,9 @@
 # production
 /build
 
+# generated icons
+/components/icons
+
 # misc
 .DS_Store
 *.pem
