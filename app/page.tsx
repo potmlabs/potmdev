@@ -5,6 +5,7 @@ import PblworksLogo from "@/components/icons/Pblworks"
 import InfiniteworldLogo from "@/components/icons/Infiniteworld"
 import ZulutradeLogo from "@/components/icons/Zulutrade"
 import { Enter } from "@/components/satisui/enter"
+import PotmLogo from "@/components/icons/Potm"
 
 const LINKS = [
   { href: "mailto:b.diakomanolis@gmail.com", label: "Mail" },
@@ -31,6 +32,7 @@ const CAREER: {
   {
     year: "2023",
     name: "POTM Labs",
+    icon: PotmLogo,
     title: "Founder",
     description:
       "Partnering with founders and early-stage startups to turn ideas into real web and SaaS products.",
@@ -97,24 +99,28 @@ export default function Page() {
         <div className="flex flex-col gap-12 sm:mt-12">
           <Enter duration={0.7} blurAmount={10} y={20} delay={0}>
             <div className="flex flex-col gap-10">
-            <h2 className="text-sand-12">
-              Bridging product strategy, UX/UI design, and full-stack
-              development to deliver delightful solutions that users love.
-            </h2>
-            <div className="space-y-1 text-base leading-7 text-sand-11">
-              <p>
-                I work as a Senior Product Engineer at{" "}
-                <span className="inline-flex items-baseline gap-1 tracking-tight text-sand-12">
-                  <PblworksLogo className="inline-block size-4 translate-y-0.5 text-sand-12" />
-                  PBLWorks
-                </span>
-                .
-              </p>
-              <p>
-                Through my engineering studio, POTM Labs, I partner with
-                founders and startups.
-              </p>
-            </div>
+              <h2 className="text-sand-12">
+                Bridging product strategy, UX/UI design, and full-stack
+                development to deliver delightful solutions that users love.
+              </h2>
+              <div className="space-y-1 text-base leading-7 text-sand-11">
+                <p>
+                  I work as a Senior Product Engineer at{" "}
+                  <span className="inline-flex items-baseline gap-1 tracking-tight text-sand-12">
+                    <PblworksLogo className="inline-block size-4 translate-y-0.5 text-sand-12" />
+                    PBLWorks
+                  </span>
+                  .
+                </p>
+                <p>
+                  Through my engineering studio,{" "}
+                  <span className="inline-flex items-baseline gap-1 tracking-tight text-sand-12">
+                    <PotmLogo className="inline-block size-4 translate-y-0.5 text-sand-12" />
+                    POTM Labs
+                  </span>
+                  , I partner with founders and startups.
+                </p>
+              </div>
             </div>
           </Enter>
 
@@ -124,64 +130,67 @@ export default function Page() {
 
           <Enter duration={0.7} blurAmount={10} y={20} delay={0.3}>
             <Section title="Connect">
-            <div className="flex items-center gap-1.5 text-sm">
-              {LINKS.map((link, index) => (
-                <React.Fragment key={link.href}>
-                  {index > 0 && <span>⋅</span>}
-                  <a className="link-hover link-hover--slide" href={link.href}>
-                    {link.label}
-                  </a>
-                </React.Fragment>
-              ))}
-            </div>
+              <div className="flex items-center gap-1.5 text-sm">
+                {LINKS.map((link, index) => (
+                  <React.Fragment key={link.href}>
+                    {index > 0 && <span>⋅</span>}
+                    <a
+                      className="link-hover link-hover--slide"
+                      href={link.href}
+                    >
+                      {link.label}
+                    </a>
+                  </React.Fragment>
+                ))}
+              </div>
             </Section>
           </Enter>
 
           <Enter duration={0.7} blurAmount={10} y={20} delay={0.45}>
             <Section title="Career">
-            <div className="flex flex-col">
-              {CAREER.map((group, i) => (
-                <div
-                  key={group.name}
-                  className="flex flex-col pb-6 text-sm sm:flex-row sm:gap-6 sm:pb-0"
-                >
-                  <span className="text-sand-11 sm:w-10 sm:shrink-0">
-                    {group.year}
-                  </span>
-                  <div className="relative flex-1 sm:pb-6 sm:pl-5">
-                    <div className="absolute inset-y-0 left-0 hidden w-px bg-sand-6 sm:block" />
-                    <div className="absolute top-[6.5px] -left-[3px] hidden size-[7px] rounded-full border border-sand-8 bg-background sm:block" />
-                    {i === 0 && (
-                      <div className="absolute top-0 left-0 hidden h-[6.5px] w-px bg-background sm:block" />
-                    )}
-                    {i === CAREER.length - 1 && (
-                      <div className="absolute bottom-0 left-0 hidden h-[calc(100%-13.5px)] w-px bg-background sm:block" />
-                    )}
-                    <div className="flex flex-col gap-1">
-                      <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2">
-                        <h3 className="flex items-center gap-2 font-medium">
-                          {group.icon && <group.icon className="size-4" />}
-                          {group.name}
-                        </h3>
-                        {group.title && (
-                          <span className="text-sand-11">{group.title}</span>
+              <div className="flex flex-col">
+                {CAREER.map((group, i) => (
+                  <div
+                    key={group.name}
+                    className="flex flex-col pb-6 text-sm sm:flex-row sm:gap-6 sm:pb-0"
+                  >
+                    <span className="text-sand-11 sm:w-10 sm:shrink-0">
+                      {group.year}
+                    </span>
+                    <div className="relative flex-1 sm:pb-6 sm:pl-5">
+                      <div className="absolute inset-y-0 left-0 hidden w-px bg-sand-6 sm:block" />
+                      <div className="absolute top-[6.5px] -left-[3px] hidden size-[7px] rounded-full border border-sand-8 bg-background sm:block" />
+                      {i === 0 && (
+                        <div className="absolute top-0 left-0 hidden h-[6.5px] w-px bg-background sm:block" />
+                      )}
+                      {i === CAREER.length - 1 && (
+                        <div className="absolute bottom-0 left-0 hidden h-[calc(100%-13.5px)] w-px bg-background sm:block" />
+                      )}
+                      <div className="flex flex-col gap-1">
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2">
+                          <h3 className="flex items-center gap-2 font-medium">
+                            {group.icon && <group.icon className="size-4" />}
+                            {group.name}
+                          </h3>
+                          {group.title && (
+                            <span className="text-sand-11">{group.title}</span>
+                          )}
+                        </div>
+                        {group.description && (
+                          <p className="text-sand-11">{group.description}</p>
+                        )}
+                        {group.entries && (
+                          <ul className="ml-1.5 flex flex-col">
+                            {group.entries.map((entry) => (
+                              <CareerEntry key={entry} title={entry} />
+                            ))}
+                          </ul>
                         )}
                       </div>
-                      {group.description && (
-                        <p className="text-sand-11">{group.description}</p>
-                      )}
-                      {group.entries && (
-                        <ul className="ml-1.5 flex flex-col">
-                          {group.entries.map((entry) => (
-                            <CareerEntry key={entry} title={entry} />
-                          ))}
-                        </ul>
-                      )}
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
             </Section>
           </Enter>
 
@@ -211,12 +220,12 @@ export default function Page() {
                   <span className="text-sand-11">2010</span>
                   <div>
                     <p className="font-medium">University of Patras</p>
-                  <p className="text-sand-11">
-                    BSc. & MSc., Electrical and Computer Engineering
-                  </p>
+                    <p className="text-sand-11">
+                      BSc. & MSc., Electrical and Computer Engineering
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
             </Section>
           </Enter>
         </div>
