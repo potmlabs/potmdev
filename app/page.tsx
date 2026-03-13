@@ -8,7 +8,7 @@ import { Enter } from "@/components/satisui/enter"
 import PotmLogo from "@/components/icons/Potm"
 
 const LINKS = [
-  { href: "mailto:b.diakomanolis@gmail.com", label: "Mail" },
+  { href: "mailto:potmdev@gmail.com", label: "Mail" },
   { href: "https://github.com/ihym", label: "GitHub" },
   { href: "https://linkedin.com/in/vasilis-diakomanolis", label: "LinkedIn" },
 ]
@@ -98,29 +98,28 @@ export default function Page() {
       <div className="mx-auto max-w-2xl">
         <div className="flex flex-col gap-12 sm:mt-12">
           <Enter duration={0.7} blurAmount={10} y={20} delay={0}>
-            <div className="flex flex-col gap-10">
-              <h2 className="text-sand-12">
-                Bridging product strategy, UX/UI design, and full-stack
-                development to deliver delightful solutions that users love.
-              </h2>
-              <div className="space-y-1 text-base leading-7 text-sand-11">
-                <p>
-                  I work as a Senior Product Engineer at{" "}
-                  <span className="inline-flex items-baseline gap-1 tracking-tight text-sand-12">
-                    <PblworksLogo className="inline-block size-4 translate-y-0.5 text-sand-12" />
-                    PBLWorks
+            <div className="space-y-1 text-base leading-7 text-sand-11">
+              <p>
+                Hi. I'm Vasilis, a Product Engineer based in Athens, Greece.
+              </p>
+              <p>
+                I work as a Senior Product Engineer at{" "}
+                <span className="inline-flex items-baseline gap-1 tracking-tight text-sand-12">
+                  <PblworksLogo className="inline-block size-4 translate-y-0.5 text-sand-12" />
+                  PBLWorks
+                </span>
+                .
+              </p>
+              <p>
+                Through my engineering studio,{" "}
+                <span className="inline-flex items-baseline gap-1 tracking-tight text-sand-12">
+                  <PotmLogo className="inline-block size-4 translate-y-0.5 text-sand-12" />
+                  <span>
+                    POTM Labs<span className="text-sand-11">,</span>
                   </span>
-                  .
-                </p>
-                <p>
-                  Through my engineering studio,{" "}
-                  <span className="inline-flex items-baseline gap-1 tracking-tight text-sand-12">
-                    <PotmLogo className="inline-block size-4 translate-y-0.5 text-sand-12" />
-                    POTM Labs
-                  </span>
-                  , I partner with founders and startups.
-                </p>
-              </div>
+                </span>{" "}
+                I partner with founders and startups.
+              </p>{" "}
             </div>
           </Enter>
 
@@ -157,7 +156,9 @@ export default function Page() {
                     <span className="text-sand-11 sm:w-10 sm:shrink-0">
                       {group.year}
                     </span>
-                    <div className="relative flex-1 sm:pb-6 sm:pl-5">
+                    <div
+                      className={`relative flex-1 sm:pl-5 ${i < CAREER.length - 1 ? "sm:pb-6" : ""}`}
+                    >
                       <div className="absolute inset-y-0 left-0 hidden w-px bg-sand-6 sm:block" />
                       <div className="absolute top-[6.5px] -left-[3px] hidden size-[7px] rounded-full border border-sand-8 bg-background sm:block" />
                       {i === 0 && (
