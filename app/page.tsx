@@ -116,7 +116,7 @@ export default async function Page() {
           <Enter duration={0.7} blurAmount={10} y={20} delay={0}>
             <div className="flex flex-col gap-2 text-base leading-7 text-sand-12">
               <p>
-                Hi. I&apos;m Vasilis, a Product Engineer based in Athens,
+                Hi. I&apos;m Vasilis, a Software Engineer based in Athens,
                 Greece.
               </p>
               <p>
@@ -125,7 +125,7 @@ export default async function Page() {
                   <PblworksLogo className="inline-block size-4 translate-y-0.5 text-sand-12" />
                   PBLWorks
                 </span>
-                .
+                .{" "}
               </p>
               <p>
                 Through my engineering studio,{" "}
@@ -135,12 +135,12 @@ export default async function Page() {
                     POTM Labs<span className="text-sand-11">,</span>
                   </span>
                 </span>{" "}
-                I partner with founders and startups.
+                I partner with founders and early-stage startups.
               </p>
-              <p>
-                Tech: React, React Native, Svelte, TypeScript, Tailwind CSS,
-                Node.js, Postgres
-              </p>
+              {/* <p className="text-sand-11">
+                React, React Native, Svelte, TypeScript, Tailwind CSS, Node.js,
+                Postgres
+              </p> */}
             </div>
           </Enter>
 
