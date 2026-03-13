@@ -36,7 +36,7 @@ const CAREER: {
     title: "Founder",
     description:
       "Partnering with founders and early-stage startups to turn ideas into real web and SaaS products.",
-    entries: ["AIR GmbH", "D1SRUPT1VE"],
+    entries: ["Air GmbH", "D1srupt1ve", "We Build Products"],
   },
   {
     year: "2023",
