@@ -202,7 +202,7 @@ export default function Page() {
                   <a
                     key={project.name}
                     href={project.href}
-                    className="flex items-baseline gap-4 text-sm"
+                    className="flex flex-col gap-0.5 text-sm sm:flex-row sm:items-baseline sm:gap-4"
                   >
                     <span className="link-hover link-hover--slide shrink-0 font-medium">
                       {project.name}
