@@ -6,6 +6,13 @@ import InfiniteworldLogo from "@/components/icons/Infiniteworld"
 import ZulutradeLogo from "@/components/icons/Zulutrade"
 import { Enter } from "@/components/satisui/enter"
 import PotmLogo from "@/components/icons/Potm"
+import {
+  Glimpse,
+  GlimpseContent,
+  GlimpseImage,
+  GlimpseTrigger,
+} from "@/components/kibo-ui/glimpse"
+import { glimpse } from "@/components/kibo-ui/glimpse/server"
 
 const LINKS = [
   { href: "mailto:potmdev@gmail.com", label: "Mail" },
@@ -92,7 +99,16 @@ const PROJECTS = [
   },
 ]
 
-export default function Page() {
+export default async function Page() {
+  const previews = await Promise.all(
+    PROJECTS.map(async (project) => {
+      try {
+        return await glimpse(project.href)
+      } catch {
+        return { title: null, description: null, image: null }
+      }
+    })
+  )
   return (
     <main className="flex h-full w-full flex-col px-4 pt-4 pb-32 sm:flex-1">
       <div className="mx-auto max-w-2xl">
@@ -100,7 +116,8 @@ export default function Page() {
           <Enter duration={0.7} blurAmount={10} y={20} delay={0}>
             <div className="space-y-1 text-base leading-7 text-sand-11">
               <p>
-                Hi. I'm Vasilis, a Product Engineer based in Athens, Greece.
+                Hi. I&apos;m Vasilis, a Product Engineer based in Athens,
+                Greece.
               </p>
               <p>
                 I work as a Senior Product Engineer at{" "}
@@ -198,17 +215,29 @@ export default function Page() {
           <Enter duration={0.7} blurAmount={10} y={20} delay={0.6}>
             <Section title="Projects">
               <div className="flex flex-col gap-3">
-                {PROJECTS.map((project) => (
-                  <a
-                    key={project.name}
-                    href={project.href}
-                    className="flex flex-col gap-0.5 text-sm sm:flex-row sm:items-baseline sm:gap-4"
-                  >
-                    <span className="link-hover link-hover--slide shrink-0 font-medium">
-                      {project.name}
-                    </span>
-                    <span className="text-sand-11">{project.description}</span>
-                  </a>
+                {PROJECTS.map((project, i) => (
+                  <Glimpse key={project.name}>
+                    <a
+                      href={project.href}
+                      className="flex flex-col gap-0.5 text-sm sm:flex-row sm:items-baseline sm:gap-4"
+                    >
+                      <GlimpseTrigger
+                        delay={200}
+                        render={<span />}
+                        className="link-hover link-hover--slide shrink-0 font-medium"
+                      >
+                        {project.name}
+                      </GlimpseTrigger>
+                      <span className="text-sand-11">
+                        {project.description}
+                      </span>
+                    </a>
+                    <GlimpseContent side="right" sideOffset={8} alignOffset={0}>
+                      {previews[i]?.image && (
+                        <GlimpseImage src={previews[i].image!} />
+                      )}
+                    </GlimpseContent>
+                  </Glimpse>
                 ))}
               </div>
             </Section>
