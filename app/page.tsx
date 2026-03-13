@@ -228,7 +228,7 @@ export default async function Page() {
                       <GlimpseTrigger
                         delay={200}
                         render={<span />}
-                        className="link-hover link-hover--slide shrink-0 font-medium"
+                        className="link-hover link-hover--slide shrink-0 self-start font-medium"
                       >
                         {project.name}
                       </GlimpseTrigger>
