@@ -1,21 +1,30 @@
-# Next.js template
+# potmdev
 
-This is a Next.js template with shadcn/ui.
+Personal portfolio site — built with Next.js 16, Tailwind CSS v4, and Motion/GSAP for entrance animations.
 
-## Adding components
+## Stack
 
-To add components to your app, run the following command:
+- **Framework** — Next.js 16 (Turbopack)
+- **Styling** — Tailwind CSS v4, Radix Colors
+- **Animation** — Motion, GSAP
+- **Icons** — SVGR (auto-generated from `public/logos`)
+- **Fonts** — Geist Sans & Geist Mono
+
+## Getting started
 
 ```bash
-npx shadcn@latest add button
+pnpm install
+pnpm dev
 ```
 
-This will place the ui components in the `components` directory.
+## Scripts
 
-## Using components
-
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
-```
+| Command          | Description                          |
+| ---------------- | ------------------------------------ |
+| `pnpm dev`       | Start dev server (Turbopack)         |
+| `pnpm build`     | Production build                     |
+| `pnpm start`     | Start production server              |
+| `pnpm icons`     | Regenerate icon components from SVGs |
+| `pnpm lint`      | Run ESLint                           |
+| `pnpm format`    | Format with Prettier                 |
+| `pnpm typecheck` | Type-check with `tsc --noEmit`       |
