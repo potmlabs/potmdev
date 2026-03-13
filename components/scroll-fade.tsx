@@ -50,7 +50,7 @@ export function ScrollFade({
         }}
       />
       <div
-        className={cn(shared, "bottom-0")}
+        className={cn(shared, "bottom-0 hidden sm:block")}
         style={{
           height,
           opacity: showBottom ? 1 : 0,
