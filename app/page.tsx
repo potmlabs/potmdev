@@ -114,7 +114,7 @@ export default async function Page() {
       <div className="mx-auto max-w-2xl">
         <div className="flex flex-col gap-12 sm:mt-12">
           <Enter duration={0.7} blurAmount={10} y={20} delay={0}>
-            <div className="space-y-1 text-base leading-7 text-sand-11">
+            <div className="flex flex-col gap-2 text-base leading-7 text-sand-12">
               <p>
                 Hi. I&apos;m Vasilis, a Product Engineer based in Athens,
                 Greece.
@@ -136,7 +136,11 @@ export default async function Page() {
                   </span>
                 </span>{" "}
                 I partner with founders and startups.
-              </p>{" "}
+              </p>
+              <p>
+                Tech: React, React Native, Svelte, TypeScript, Tailwind CSS,
+                Node.js, Postgres
+              </p>
             </div>
           </Enter>
 
