@@ -31,16 +31,10 @@ const CAREER: {
   entries?: string[]
 }[] = [
   {
-    year: "2026",
-    icon: PblworksLogo,
-    name: "PBLWorks",
-    title: "Senior Product Engineer",
-  },
-  {
     year: "2023",
     name: "POTM Labs",
     icon: PotmLogo,
-    title: "Founder",
+    title: "Freelance Product Engineer",
     description:
       "Partnering with founders and early-stage startups to turn ideas into real web and SaaS products.",
     entries: ["Air GmbH", "D1srupt1ve", "We Build Products"],
@@ -79,23 +73,27 @@ const PROJECTS = [
   {
     href: "https://grail-ui.vercel.app",
     name: "grail-ui",
-    description:
-      "Accessible component primitives, actions and utilities for Svelte.",
+    description: `Architected and contributed to the development of the first Svelte headless component library, explicitly
+designed for high accessibility (A11y), flexibility, and custom styling. Defined and implemented the
+public API surface and component architecture, focusing heavily on developer experience and
+comprehensive documentation.`,
   },
   {
     href: "https://github.com/ng-lightning/ng-lightning",
     name: "ng-lightning",
-    description: "Native Angular components for Lightning Design System.",
+    description: `Contributed to the development of a reusable Angular components library for Salesforce's
+Lightning Design System (40+ components). Received public community recognition, including being
+mentioned at the keynote of NG-Conf 2016 and achieving 900+ stars on GitHub.`,
   },
   {
     href: "https://github.com/ihym/ngx-timeago",
     name: "ngx-timeago",
-    description: "Live updating timestamps in Angular.",
+    description: `Developed an Angular library for displaying live-updating timestamps. It remains the go-to solution to this day, averaging ~75k downloads per month.`,
   },
   {
     href: "https://github.com/ihym/ngx-card",
     name: "ngx-card",
-    description: "Interactive credit card component for Angular.",
+    description: "Created an Angular wrapper for card.js.",
   },
 ]
 
@@ -120,12 +118,8 @@ export default async function Page() {
                 Greece.
               </p>
               <p>
-                I work as a Senior Product Engineer at{" "}
-                <span className="inline-flex items-baseline gap-1 tracking-tight text-sand-12">
-                  <PblworksLogo className="inline-block size-4 translate-y-0.5 text-sand-12" />
-                  PBLWorks
-                </span>
-                .{" "}
+                I specialize in the JavaScript ecosystem (React, Svelte),
+                Node-based backends and AI-native applications.
               </p>
               <p>
                 Through my engineering studio,{" "}
@@ -223,7 +217,7 @@ export default async function Page() {
                   <Glimpse key={project.name}>
                     <a
                       href={project.href}
-                      className="flex flex-col gap-0.5 text-sm sm:flex-row sm:items-baseline sm:gap-4"
+                      className="flex flex-col gap-0.5 text-sm"
                     >
                       <GlimpseTrigger
                         delay={200}
