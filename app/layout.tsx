@@ -17,9 +17,9 @@ const fontMono = Geist_Mono({
 })
 
 const name = "Vasilis Diakomanolis"
-const title = `${name} — Software Engineer`
+const title = name
 const description =
-  "Software Engineer based in Athens, Greece. Specializing in React, Svelte, and Node-based backends."
+  "Product Engineer based in Athens, Greece. Specializing in React, Svelte, and Node-based backends."
 const url = "https://potm.dev"
 
 export const metadata: Metadata = {
@@ -86,7 +86,7 @@ export default function RootLayout({
                 "@type": "Person",
                 name: "Vasilis Diakomanolis",
                 url,
-                jobTitle: "Software Engineer",
+                jobTitle: "Product Engineer",
                 worksFor: {
                   "@type": "Organization",
                   name: "POTM Labs",
