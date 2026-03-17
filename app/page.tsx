@@ -169,11 +169,11 @@ export default async function Page() {
 
           <Enter duration={0.7} blurAmount={10} y={20} delay={0.45}>
             <Section title="Career">
-              <div className="flex flex-col">
+              <div className="flex flex-col gap-5 sm:gap-0">
                 {CAREER.map((group, i) => (
                   <div
                     key={group.name}
-                    className="flex flex-col pb-6 text-sm sm:flex-row sm:gap-6 sm:pb-0"
+                    className="flex flex-col gap-1.5 text-sm sm:flex-row sm:gap-6"
                   >
                     <span className="text-sand-11 sm:w-10 sm:shrink-0">
                       {group.year}
@@ -189,7 +189,7 @@ export default async function Page() {
                       {i === CAREER.length - 1 && (
                         <div className="absolute bottom-0 left-0 hidden h-[calc(100%-13.5px)] w-px bg-background sm:block" />
                       )}
-                      <div className="flex flex-col gap-1">
+                      <div className="flex flex-col gap-2">
                         <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2">
                           <h3 className="flex items-center gap-2 font-medium">
                             {group.icon && (
@@ -208,7 +208,7 @@ export default async function Page() {
                           <p className="text-sand-11">{group.description}</p>
                         )}
                         {group.entries && (
-                          <ul className="ml-1.5 flex flex-col">
+                          <ul className="ml-1.5 flex flex-col gap-1">
                             {group.entries.map((entry) => (
                               <CareerEntry key={entry} title={entry} />
                             ))}
@@ -224,10 +224,10 @@ export default async function Page() {
 
           <Enter duration={0.7} blurAmount={10} y={20} delay={0.6}>
             <Section title="Projects">
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-5">
                 {PROJECTS.map((project, i) => (
                   <Glimpse key={project.name}>
-                    <div className="flex flex-col gap-0.5 text-sm">
+                    <div className="flex flex-col gap-2 text-sm">
                       <GlimpseTrigger
                         delay={200}
                         render={<span />}
@@ -259,7 +259,7 @@ export default async function Page() {
 
           <Enter duration={0.7} blurAmount={10} y={20} delay={0.75}>
             <Section title="Education">
-              <div className="space-y-5">
+              <div className="flex flex-col gap-5">
                 <div className="flex gap-4 text-sm">
                   <span className="text-sand-11">2010</span>
                   <div>
