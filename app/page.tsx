@@ -113,6 +113,9 @@ export default async function Page() {
         <div className="flex flex-col gap-12 sm:mt-12">
           <Enter duration={0.7} blurAmount={10} y={20} delay={0}>
             <div className="flex flex-col gap-2 text-base leading-7 text-sand-12">
+              <h1 className="sr-only">
+                Vasilis Diakomanolis — Software Engineer
+              </h1>
               <p>
                 Hi. I&apos;m Vasilis, a Software Engineer based in Athens,
                 Greece.
@@ -124,7 +127,7 @@ export default async function Page() {
               <p>
                 Through my engineering studio,{" "}
                 <span className="inline-flex items-baseline gap-1 tracking-tight text-sand-12">
-                  <PotmLogo className="inline-block size-4 translate-y-0.5 text-sand-12" />
+                  <PotmLogo className="inline-block size-4 translate-y-0.5 text-sand-12" aria-hidden="true" />
                   <span>
                     POTM Labs<span className="text-sand-11">,</span>
                   </span>
@@ -151,6 +154,7 @@ export default async function Page() {
                     <a
                       className="link-hover link-hover--slide"
                       href={link.href}
+                      {...(link.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                     >
                       {link.label}
                     </a>
@@ -185,7 +189,7 @@ export default async function Page() {
                       <div className="flex flex-col gap-1">
                         <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2">
                           <h3 className="flex items-center gap-2 font-medium">
-                            {group.icon && <group.icon className="size-4" />}
+                            {group.icon && <group.icon className="size-4" aria-hidden="true" />}
                             {group.name}
                           </h3>
                           {group.title && (
@@ -217,6 +221,8 @@ export default async function Page() {
                   <Glimpse key={project.name}>
                     <a
                       href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="flex flex-col gap-0.5 text-sm"
                     >
                       <GlimpseTrigger
@@ -274,7 +280,7 @@ function Section({
   return (
     <section className={className}>
       <div className="mb-3 flex items-baseline justify-between">
-        <h3 className="text-sm text-sand-9">{title}</h3>
+        <h2 className="text-sm text-sand-9">{title}</h2>
       </div>
       {children}
     </section>

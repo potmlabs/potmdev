@@ -16,9 +16,10 @@ const fontMono = Geist_Mono({
   variable: "--font-mono",
 })
 
-const title = "Vasilis Diakomanolis"
+const name = "Vasilis Diakomanolis"
+const title = `${name} — Software Engineer`
 const description =
-  "Senior Product Engineer bridging product strategy, UX/UI design, and full-stack development."
+  "Software Engineer based in Athens, Greece. Specializing in React, Svelte, and Node-based backends."
 const url = "https://potm.dev"
 
 export const metadata: Metadata = {
@@ -38,16 +39,19 @@ export const metadata: Metadata = {
     title,
     description,
     url,
-    siteName: title,
+    siteName: name,
     locale: "en_US",
     type: "website",
-    images: [{ url: "/logo.png", width: 1200, height: 630, alt: title }],
+    images: [{ url: "/logo.png", width: 1200, height: 630, alt: name }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
     images: ["/logo.png"],
+  },
+  alternates: {
+    canonical: "/",
   },
   robots: {
     index: true,
@@ -72,6 +76,34 @@ export default function RootLayout({
       )}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ProfilePage",
+              mainEntity: {
+                "@type": "Person",
+                name: "Vasilis Diakomanolis",
+                url,
+                jobTitle: "Software Engineer",
+                worksFor: {
+                  "@type": "Organization",
+                  name: "POTM Labs",
+                },
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Athens",
+                  addressCountry: "GR",
+                },
+                sameAs: [
+                  "https://github.com/ihym",
+                  "https://linkedin.com/in/vasilis-diakomanolis",
+                ],
+              },
+            }),
+          }}
+        />
         <ThemeProvider>
           <ScrollFade />
           {children}
