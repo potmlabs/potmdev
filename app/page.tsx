@@ -227,23 +227,25 @@ export default async function Page() {
               <div className="flex flex-col gap-3">
                 {PROJECTS.map((project, i) => (
                   <Glimpse key={project.name}>
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex flex-col gap-0.5 text-sm"
-                    >
+                    <div className="flex flex-col gap-0.5 text-sm">
                       <GlimpseTrigger
                         delay={200}
                         render={<span />}
-                        className="link-hover link-hover--slide shrink-0 self-start font-medium"
+                        className="shrink-0 self-start"
                       >
-                        {project.name}
+                        <a
+                          href={project.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link-hover link-hover--slide font-medium"
+                        >
+                          {project.name}
+                        </a>
                       </GlimpseTrigger>
                       <span className="text-sand-11">
                         {project.description}
                       </span>
-                    </a>
+                    </div>
                     <GlimpseContent side="right" sideOffset={8} alignOffset={0}>
                       {previews[i]?.image && (
                         <GlimpseImage src={previews[i].image!} />
