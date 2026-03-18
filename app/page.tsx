@@ -6,13 +6,6 @@ import InfiniteworldLogo from "@/components/icons/Infiniteworld"
 import ZulutradeLogo from "@/components/icons/Zulutrade"
 import { Enter } from "@/components/satisui/enter"
 import PotmLogo from "@/components/icons/Potm"
-import {
-  Glimpse,
-  GlimpseContent,
-  GlimpseImage,
-  GlimpseTrigger,
-} from "@/components/kibo-ui/glimpse"
-import { glimpse } from "@/components/kibo-ui/glimpse/server"
 
 const LINKS = [
   { href: "mailto:potmdev@gmail.com", label: "Mail" },
@@ -97,16 +90,7 @@ mentioned at the keynote of NG-Conf 2016 and achieving 900+ stars on GitHub.`,
   },
 ]
 
-export default async function Page() {
-  const previews = await Promise.all(
-    PROJECTS.map(async (project) => {
-      try {
-        return await glimpse(project.href)
-      } catch {
-        return { title: null, description: null, image: null }
-      }
-    })
-  )
+export default function Page() {
   return (
     <main className="flex h-full w-full flex-col px-4 pt-4 pb-32 sm:flex-1">
       <div className="mx-auto max-w-2xl">
@@ -225,33 +209,21 @@ export default async function Page() {
           <Enter duration={0.7} blurAmount={10} y={20} delay={0.6}>
             <Section title="Projects">
               <div className="flex flex-col gap-5">
-                {PROJECTS.map((project, i) => (
-                  <Glimpse key={project.name}>
-                    <div className="flex flex-col gap-2 text-sm">
-                      <GlimpseTrigger
-                        delay={200}
-                        render={<span />}
-                        className="shrink-0 self-start"
-                      >
-                        <a
-                          href={project.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="link-hover link-hover--slide font-medium"
-                        >
-                          {project.name}
-                        </a>
-                      </GlimpseTrigger>
-                      <span className="text-sand-11">
-                        {project.description}
-                      </span>
-                    </div>
-                    <GlimpseContent side="right" sideOffset={8} alignOffset={0}>
-                      {previews[i]?.image && (
-                        <GlimpseImage src={previews[i].image!} />
-                      )}
-                    </GlimpseContent>
-                  </Glimpse>
+                {PROJECTS.map((project) => (
+                  <div
+                    key={project.name}
+                    className="flex flex-col gap-2 text-sm"
+                  >
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-hover link-hover--slide shrink-0 self-start font-medium"
+                    >
+                      {project.name}
+                    </a>
+                    <span className="text-sand-11">{project.description}</span>
+                  </div>
                 ))}
               </div>
             </Section>
