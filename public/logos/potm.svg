@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="213 201 591 582">
-  <path fill="#2b55bd" d="
+  <path fill="currentColor" d="
   M 705.04 367.43
   A 1.36 1.35 65.7 0 1 704.39 369.17
   Q 692.41 375.03 685.01 378.39
@@ -40,7 +40,7 @@
   Q 704.69 366.59 705.04 367.43
   Z"
 />
-<path fill="#2b55bd" d="
+<path fill="currentColor" d="
   M 701.05 386.50
   Q 700.82 386.35 700.82 386.31
   Q 700.95 384.91 702.15 384.19
