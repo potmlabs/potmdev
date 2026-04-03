@@ -82,6 +82,8 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "ProfilePage",
+              dateCreated: "2026-03-11T00:00:00+02:00",
+              dateModified: new Date().toISOString(),
               mainEntity: {
                 "@type": "Person",
                 name: "Vasilis Diakomanolis",
@@ -96,6 +98,7 @@ export default function RootLayout({
                   addressLocality: "Athens",
                   addressCountry: "GR",
                 },
+                image: `${url}/logo.png`,
                 sameAs: [
                   "https://github.com/ihym",
                   "https://linkedin.com/in/vasilis-diakomanolis",
