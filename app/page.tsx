@@ -27,7 +27,7 @@ const CAREER: {
     year: "2023",
     name: "POTM Labs",
     icon: PotmLogo,
-    title: "Product Engineer",
+    title: "Fullstack Engineer",
     description:
       "Partnering with founders and early-stage startups to turn ideas into real web and SaaS products.",
     entries: ["Air GmbH", "D1srupt1ve", "We Build Products"],
@@ -99,7 +99,7 @@ export default function Page() {
             <div className="flex flex-col gap-2 text-base leading-7 text-sand-12">
               <h1 className="sr-only">Vasilis Diakomanolis</h1>
               <p>
-                Hi. I&apos;m Vasilis, a Product Engineer based in Athens,
+                Hi. I&apos;m Vasilis, a Fullstack Engineer based in Athens,
                 Greece.
               </p>
               <p>

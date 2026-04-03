@@ -19,7 +19,7 @@ const fontMono = Geist_Mono({
 const name = "Vasilis Diakomanolis"
 const title = name
 const description =
-  "Product Engineer based in Athens, Greece. Specializing in React, Svelte, and Node-based backends."
+  "Fullstack Engineer based in Athens, Greece. Specializing in React, Svelte, and Node-based backends."
 const url = "https://potm.dev"
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     siteName: name,
     locale: "en_US",
     type: "website",
-    images: [{ url: "/logo.png", width: 1200, height: 630, alt: name }],
+    images: [{ url: "/logo.png", width: 1024, height: 1024, alt: name }],
   },
   twitter: {
     card: "summary_large_image",
@@ -86,7 +86,7 @@ export default function RootLayout({
                 "@type": "Person",
                 name: "Vasilis Diakomanolis",
                 url,
-                jobTitle: "Product Engineer",
+                jobTitle: "Fullstack Engineer",
                 worksFor: {
                   "@type": "Organization",
                   name: "POTM Labs",
