@@ -19,7 +19,7 @@ const fontMono = Geist_Mono({
 const name = "Vasilis Diakomanolis"
 const title = name
 const description =
-  "Fullstack Engineer based in Athens, Greece. Specializing in React, Svelte, and Node-based backends."
+  "Software Engineer based in Athens, Greece. Specializing in the JavaScript ecosystem, Node-based backends and AI-native applications."
 const url = "https://potm.dev"
 
 export const metadata: Metadata = {
