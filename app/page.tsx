@@ -192,9 +192,16 @@ export default function Page() {
                           <p className="text-sand-11">{group.description}</p>
                         )}
                         {group.entries && (
-                          <ul className="ml-1.5 flex flex-col gap-1">
+                          <ul className="relative ml-2 flex flex-col gap-1 pl-4">
+                            <div className="absolute top-0 bottom-2.5 left-0 w-px bg-sand-6" />
                             {group.entries.map((entry) => (
-                              <CareerEntry key={entry} title={entry} />
+                              <li
+                                key={entry}
+                                className="relative flex items-center text-sm"
+                              >
+                                <div className="absolute top-1/2 -left-4 h-px w-2 bg-sand-6" />
+                                <span>{entry}</span>
+                              </li>
                             ))}
                           </ul>
                         )}
@@ -266,17 +273,5 @@ function Section({
       </div>
       {children}
     </section>
-  )
-}
-
-function CareerEntry({ title }: { title: string }) {
-  return (
-    <li className="group/entry flex items-center gap-4 text-sm">
-      <div className="relative w-3 self-stretch">
-        <div className="absolute inset-y-0 left-0 w-px bg-sand-6 group-last/entry:bottom-1/2" />
-        <div className="absolute top-1/2 left-0 h-px w-full bg-sand-6" />
-      </div>
-      <span>{title}</span>
-    </li>
   )
 }
