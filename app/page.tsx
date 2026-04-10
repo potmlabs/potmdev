@@ -27,7 +27,7 @@ const CAREER: {
     year: "2023",
     name: "POTM Labs",
     icon: PotmLogo,
-    title: "Freelance Fullstack Engineer",
+    title: "Freelance Product Engineer",
     description:
       "Partnering with founders and early-stage startups to turn ideas into real web and SaaS products.",
     entries: ["Air GmbH", "D1srupt1ve", "We Build Products"],

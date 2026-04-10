@@ -88,7 +88,7 @@ export default function RootLayout({
                 "@type": "Person",
                 name: "Vasilis Diakomanolis",
                 url,
-                jobTitle: "Fullstack Engineer",
+                jobTitle: "Software Engineer",
                 worksFor: {
                   "@type": "Organization",
                   name: "POTM Labs",
