@@ -30,7 +30,7 @@ const CAREER: {
     title: "Freelance Product Engineer",
     description:
       "Partnering with founders and early-stage startups to turn ideas into real web and SaaS products.",
-    entries: ["Air GmbH", "D1srupt1ve", "We Build Products"],
+    entries: ["GC Partners", "We Build Products", "D1srupt1ve", "Air GmbH"],
   },
   {
     year: "2023",
