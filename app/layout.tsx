@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   robots: {
-    index: false,
+    index: true,
     follow: true,
   },
 }
