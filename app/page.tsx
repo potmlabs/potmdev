@@ -43,7 +43,7 @@ const CAREER: {
     year: "2021",
     icon: InfiniteworldLogo,
     name: "InfiniteWorld",
-    title: "Senior Frontend Engineer",
+    title: "Founding Engineer",
     description: "Building an NFT marketplace platform from the ground up.",
   },
   {
