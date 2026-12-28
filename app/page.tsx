@@ -66,8 +66,8 @@ const PROJECTS = [
   {
     href: "https://github.com/ihym/mitroo",
     name: "mitroo",
-    description: `Created an open-source MCP server and React widget that bring Greece's public registers (GEMI, KIMDIS,
-Diavgeia, ΑΑΔΕ) into Claude and ChatGPT: company records, ownership, public contracts and payments.`,
+    description: `Created an open-source MCP server and React widget for Greece's public registers (GEMI, KIMDIS,
+Diavgeia, AADE): company records, ownership, public contracts and payments.`,
   },
   {
     href: "https://grail-ui.vercel.app",
