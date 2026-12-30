@@ -53,7 +53,7 @@ const REGISTERS = [
 ]
 
 const LINKS = [
-  { href: "https://github.com/ihym/mitroo", label: "GitHub" },
+  { href: "https://github.com/potmlabs/mitroo", label: "GitHub" },
   { href: "https://www.npmjs.com/package/@ihym/mitroo", label: "npm" },
   { href: "https://mcprush.com/ihym/mitroo-mcp", label: "mcprush" },
 ]
