@@ -14,6 +14,15 @@ const CONFIG = `{
   }
 }`
 
+// ChatGPT's desktop app reads the same file as Codex.
+const CODEX_CONFIG = `[mcp_servers.mitroo]
+command = "npx"
+args = ["-y", "@ihym/mitroo@latest", "--stdio"]
+env = { GEMI_API_KEY = "your-key" }`
+
+const VS_CODE_SERVER =
+  '{"name":"mitroo","command":"npx","args":["-y","@ihym/mitroo@latest","--stdio"],"env":{"GEMI_API_KEY":"your-key"}}'
+
 const CLIENTS = [
   {
     name: "Claude Code",
@@ -26,8 +35,28 @@ const CLIENTS = [
     code: CONFIG,
   },
   {
+    name: "ChatGPT",
+    how: "In the desktop app: add this to ~/.codex/config.toml and restart ChatGPT:",
+    code: CODEX_CONFIG,
+  },
+  {
+    name: "Codex",
+    how: "Run this in your terminal:",
+    code: "codex mcp add mitroo --env GEMI_API_KEY=your-key -- npx -y @ihym/mitroo@latest --stdio",
+  },
+  {
+    name: "Cursor",
+    how: "Add this to ~/.cursor/mcp.json:",
+    code: CONFIG,
+  },
+  {
+    name: "VS Code",
+    how: "Run this in your terminal:",
+    code: `code --add-mcp '${VS_CODE_SERVER}'`,
+  },
+  {
     name: "Other",
-    how: "Most MCP clients take the same settings:",
+    how: "Gemini CLI and most other clients take these settings:",
     code: CONFIG,
   },
 ]
@@ -38,13 +67,13 @@ export function Connect() {
       <Tabs.List
         activateOnFocus
         aria-label="Your assistant"
-        className="flex gap-5 border-b border-sand-6"
+        className="flex gap-5 overflow-x-auto border-b border-sand-6 [scrollbar-width:none]"
       >
         {CLIENTS.map(({ name }) => (
           <Tabs.Tab
             key={name}
             value={name}
-            className="-mb-px cursor-pointer border-b border-transparent py-2.5 text-sand-11 transition-colors outline-none hover:text-sand-12 focus-visible:text-sand-12 focus-visible:underline focus-visible:underline-offset-4 data-[active]:border-sand-12 data-[active]:text-sand-12"
+            className="shrink-0 cursor-pointer border-b border-transparent py-2.5 text-sand-11 transition-colors outline-none hover:text-sand-12 focus-visible:text-sand-12 focus-visible:underline focus-visible:underline-offset-4 data-[active]:border-sand-12 data-[active]:text-sand-12"
           >
             {name}
           </Tabs.Tab>
