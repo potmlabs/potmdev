@@ -1,4 +1,5 @@
 import React from "react"
+import Link from "next/link"
 import GradleLogo from "@/components/icons/Gradle"
 import NexthinkLogo from "@/components/icons/Nexthink"
 import PblworksLogo from "@/components/icons/Pblworks"
@@ -6,6 +7,7 @@ import InfiniteworldLogo from "@/components/icons/Infiniteworld"
 import ZulutradeLogo from "@/components/icons/Zulutrade"
 import { Enter } from "@/components/satisui/enter"
 import PotmLogo from "@/components/icons/Potm"
+import { Section } from "@/components/section"
 
 const LINKS = [
   { href: "mailto:potmdev@gmail.com", label: "Mail" },
@@ -64,7 +66,7 @@ const CAREER: {
 
 const PROJECTS = [
   {
-    href: "https://github.com/ihym/mitroo",
+    href: "/mitroo",
     name: "mitroo",
     description: `Created an open-source MCP server and React widget for Greece's public registers (GEMI, KIMDIS,
 Diavgeia, AADE): company records, ownership, public contracts and payments.`,
@@ -227,14 +229,23 @@ export default function Page() {
                     key={project.name}
                     className="flex flex-col gap-2 text-sm"
                   >
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-hover link-hover--slide shrink-0 self-start font-medium"
-                    >
-                      {project.name}
-                    </a>
+                    {project.href.startsWith("/") ? (
+                      <Link
+                        href={project.href}
+                        className="link-hover link-hover--slide shrink-0 self-start font-medium"
+                      >
+                        {project.name}
+                      </Link>
+                    ) : (
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-hover link-hover--slide shrink-0 self-start font-medium"
+                      >
+                        {project.name}
+                      </a>
+                    )}
                     <span className="text-sand-11">{project.description}</span>
                   </div>
                 ))}
@@ -260,24 +271,5 @@ export default function Page() {
         </div>
       </div>
     </main>
-  )
-}
-
-function Section({
-  title,
-  className,
-  children,
-}: {
-  title: string
-  className?: string
-  children: React.ReactNode
-}) {
-  return (
-    <section className={className}>
-      <div className="mb-3 flex items-baseline justify-between">
-        <h2 className="text-sm text-sand-9">{title}</h2>
-      </div>
-      {children}
-    </section>
   )
 }
