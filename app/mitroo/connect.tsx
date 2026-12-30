@@ -108,7 +108,7 @@ const LOCAL_CONFIG = `{
   "mcpServers": {
     "mitroo": {
       "command": "npx",
-      "args": ["-y", "@ihym/mitroo@latest", "--stdio"],
+      "args": ["-y", "@potmlabs/mitroo@latest", "--stdio"],
       "env": { "GEMI_API_KEY": "your-key" }
     }
   }
@@ -117,17 +117,17 @@ const LOCAL_CONFIG = `{
 // ChatGPT's desktop app reads the same file as Codex.
 const LOCAL_CODEX_CONFIG = `[mcp_servers.mitroo]
 command = "npx"
-args = ["-y", "@ihym/mitroo@latest", "--stdio"]
+args = ["-y", "@potmlabs/mitroo@latest", "--stdio"]
 env = { GEMI_API_KEY = "your-key" }`
 
 const LOCAL_VS_CODE =
-  '{"name":"mitroo","command":"npx","args":["-y","@ihym/mitroo@latest","--stdio"],"env":{"GEMI_API_KEY":"your-key"}}'
+  '{"name":"mitroo","command":"npx","args":["-y","@potmlabs/mitroo@latest","--stdio"],"env":{"GEMI_API_KEY":"your-key"}}'
 
 const LOCAL_CLIENTS: Client[] = [
   {
     name: "Claude Code",
     how: "Run this in your terminal:",
-    code: "claude mcp add --scope user mitroo --env GEMI_API_KEY=your-key -- npx -y @ihym/mitroo@latest --stdio",
+    code: "claude mcp add --scope user mitroo --env GEMI_API_KEY=your-key -- npx -y @potmlabs/mitroo@latest --stdio",
   },
   {
     name: "Claude Desktop",
@@ -142,7 +142,7 @@ const LOCAL_CLIENTS: Client[] = [
   {
     name: "Codex",
     how: "Run this in your terminal:",
-    code: "codex mcp add mitroo --env GEMI_API_KEY=your-key -- npx -y @ihym/mitroo@latest --stdio",
+    code: "codex mcp add mitroo --env GEMI_API_KEY=your-key -- npx -y @potmlabs/mitroo@latest --stdio",
   },
   {
     name: "Cursor",
