@@ -43,7 +43,6 @@ const HOSTED_CLIENTS: Client[] = [
       </>
     ),
     code: HOSTED_URL,
-    note: "The free plan allows one custom connector. On Team and Enterprise, an owner adds it for everyone.",
   },
   {
     name: "Claude Code",
