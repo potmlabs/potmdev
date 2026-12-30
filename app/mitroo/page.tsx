@@ -99,19 +99,16 @@ export default function Page() {
             <Section title="Connect">
               <ConnectHosted />
               <p className="mt-4 text-sm text-sand-11">
-                You need no account and no key. It&apos;s free for 100 lookups a
-                day. Claude&apos;s website and apps share a common 2,000 a day
-                instead.{" "}
+                Free, with a daily limit. Need more?{" "}
                 <a className="link-hover underline" href="#run-it-yourself">
-                  Running it yourself
+                  Run it yourself
                 </a>{" "}
-                has no daily limit. A paid version with higher limits may come.
-                If you&apos;d use it,{" "}
+                or{" "}
                 <a
                   className="link-hover underline"
                   href="mailto:potmdev@gmail.com?subject=mitroo"
                 >
-                  write to me
+                  ask me about a paid version
                 </a>
                 .
               </p>
