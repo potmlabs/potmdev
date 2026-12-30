@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { JetBrains_Mono } from "next/font/google"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -9,9 +8,6 @@ import widgetLight from "@/public/mitroo/widget-light.png"
 import { Enter } from "@/components/satisui/enter"
 import { Section } from "@/components/section"
 import { cn } from "@/lib/utils"
-
-// Geist Mono, the site's font, has no Greek letters.
-const greekMono = JetBrains_Mono({ subsets: ["greek"] })
 
 const title = "mitroo: Greek company data for AI assistants"
 const description =
@@ -43,19 +39,10 @@ export const metadata: Metadata = {
 }
 
 const QUESTIONS = [
-  ["Σε ποιον ανήκει η εταιρεία …;", "Who owns the company …?"],
-  [
-    "Τι δημόσιες συμβάσεις υπέγραψε φέτος;",
-    "What public contracts did it sign this year?",
-  ],
-  [
-    "Τι τζίρο και κέρδη είχε τα τελευταία χρόνια;",
-    "What were its turnover and profit in recent years?",
-  ],
-  [
-    "Ποιοι διαγωνισμοί για καθαρισμό στην Κρήτη λήγουν αυτόν τον μήνα;",
-    "Which cleaning tenders in Crete close this month?",
-  ],
+  "Who owns this company?",
+  "What public contracts did it sign this year?",
+  "What were its turnover and profit in recent years?",
+  "Which cleaning tenders in Crete close this month?",
 ]
 
 const REGISTERS = [
@@ -88,10 +75,7 @@ export default function Page() {
                 Ask your AI assistant about any Greek company: who owns it, its
                 financial statements, public contracts and payments.
               </p>
-              <p className="text-sand-11">
-                Free and open source. It reads Greece&apos;s public registers,
-                and says where each answer comes from.
-              </p>
+              <p className="text-sand-11">Free and open source.</p>
             </div>
           </Enter>
 
@@ -116,7 +100,7 @@ export default function Page() {
           </Enter>
 
           <Enter duration={0.7} blurAmount={10} y={20} delay={0.3}>
-            <figure>
+            <div>
               {[
                 { src: widgetLight, theme: "dark:hidden" },
                 { src: widgetDark, theme: "hidden dark:block" },
@@ -132,22 +116,14 @@ export default function Page() {
                   )}
                 />
               ))}
-              <figcaption className="mt-3 text-sm text-sand-11">
-                What Claude shows in the chat. The company is made up.
-              </figcaption>
-            </figure>
+            </div>
           </Enter>
 
           <Enter duration={0.7} blurAmount={10} y={20} delay={0.45}>
             <Section title="What you can ask">
-              <ul className="flex flex-col gap-5 text-sm">
-                {QUESTIONS.map(([greek, english]) => (
-                  <li key={greek} className="flex flex-col gap-1">
-                    <span lang="el" className={greekMono.className}>
-                      {greek}
-                    </span>
-                    <span className="text-sand-11">{english}</span>
-                  </li>
+              <ul className="flex flex-col gap-3 text-sm">
+                {QUESTIONS.map((question) => (
+                  <li key={question}>{question}</li>
                 ))}
               </ul>
             </Section>
@@ -167,8 +143,7 @@ export default function Page() {
                 ))}
               </dl>
               <p className="mt-5 text-sm text-sand-11">
-                mitroo is unofficial: none of these registers runs or endorses
-                it.
+                Not affiliated with any of these registers.
               </p>
             </Section>
           </Enter>
@@ -189,8 +164,7 @@ export default function Page() {
                   >
                     GEMI key
                   </a>
-                  . Without the key you still get public contracts, payments,
-                  tenders and debts.
+                  .
                 </p>
               </Section>
             </div>

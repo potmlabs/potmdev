@@ -34,12 +34,11 @@ const HOSTED_CLIENTS: Client[] = [
     name: "Claude",
     how: (
       <>
-        On the web or in the desktop app, open{" "}
+        Open{" "}
         <TextLink href="https://claude.ai/customize/connectors">
           Connectors
         </TextLink>
-        , choose Add → Add custom connector and paste this address. Then choose
-        Continue and Add.
+        , choose Add → Add custom connector and paste this address:
       </>
     ),
     code: HOSTED_URL,
@@ -51,16 +50,14 @@ const HOSTED_CLIENTS: Client[] = [
   },
   {
     name: "ChatGPT",
-    how: "In the desktop app, open Settings → MCP servers → Add server, choose Streamable HTTP, paste this address, save and restart.",
+    how: "In the desktop app, open Settings → MCP servers → Add server, choose Streamable HTTP and paste this address:",
     code: HOSTED_URL,
     note: (
       <>
-        On the web, open{" "}
+        On the web, with a Business, Enterprise or Edu plan: open{" "}
         <TextLink href="https://chatgpt.com/plugins">Plugins</TextLink>, choose
         + → Add custom MCP server, paste the address and choose No
-        authentication. Install the plugin it creates, then type @ in a chat to
-        pick it. OpenAI offers this on Business (to admins and owners),
-        Enterprise and Edu plans.
+        authentication.
       </>
     ),
   },
@@ -77,11 +74,10 @@ const HOSTED_CLIENTS: Client[] = [
       href: `cursor://anysphere.cursor-deeplink/mcp/install?name=mitroo&config=${encodeURIComponent(btoa(JSON.stringify({ url: HOSTED_URL })))}`,
       label: "Add to Cursor",
     },
-    note: "Cursor is now called Grok Build.",
   },
   {
     name: "VS Code",
-    how: "Use the button, or run “MCP: Add Server” from the Command Palette, choose HTTP and paste this address:",
+    how: "Use the button, or run “MCP: Add Server”, choose HTTP and paste this address:",
     code: HOSTED_URL,
     install: {
       href: `vscode:mcp/install?${encodeURIComponent(HOSTED_VS_CODE)}`,
@@ -94,8 +90,7 @@ const HOSTED_CLIENTS: Client[] = [
     code: `gemini mcp add --scope user --transport http mitroo ${HOSTED_URL}`,
     note: (
       <>
-        Gemini CLI now needs a company licence or a paid API key. With a
-        personal Google account, use its successor, Antigravity CLI:{" "}
+        For Antigravity CLI:{" "}
         <code className="break-words text-sand-12">
           agy mcp add mitroo {HOSTED_URL}
         </code>
@@ -104,7 +99,7 @@ const HOSTED_CLIENTS: Client[] = [
   },
   {
     name: "Other",
-    how: "Most other apps that support MCP servers ask for this address, with no sign-in:",
+    how: "Paste this address. No sign-in needed:",
     code: HOSTED_URL,
   },
 ]
