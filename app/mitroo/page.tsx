@@ -3,7 +3,7 @@ import { JetBrains_Mono } from "next/font/google"
 import Image from "next/image"
 import Link from "next/link"
 
-import { Connect } from "./connect"
+import { ConnectHosted, ConnectLocal } from "./connect"
 import widgetDark from "@/public/mitroo/widget-dark.png"
 import widgetLight from "@/public/mitroo/widget-light.png"
 import { Enter } from "@/components/satisui/enter"
@@ -97,21 +97,23 @@ export default function Page() {
 
           <Enter duration={0.7} blurAmount={10} y={20} delay={0.15}>
             <Section title="Connect">
-              <Connect />
+              <ConnectHosted />
               <p className="mt-4 text-sm text-sand-11">
-                You need{" "}
-                <a className="link-hover underline" href="https://nodejs.org">
-                  Node.js
+                You need no account and no key. It&apos;s free for 100 lookups a
+                day. Claude&apos;s website and apps share a common 2,000 a day
+                instead.{" "}
+                <a className="link-hover underline" href="#run-it-yourself">
+                  Running it yourself
                 </a>{" "}
-                22.13 or later and a free{" "}
+                has no daily limit. A paid version with higher limits may come.
+                If you&apos;d use it,{" "}
                 <a
                   className="link-hover underline"
-                  href="https://opendata.businessportal.gr/register"
+                  href="mailto:potmdev@gmail.com?subject=mitroo"
                 >
-                  GEMI key
+                  write to me
                 </a>
-                . Without the key you still get public contracts, payments,
-                tenders and debts.
+                .
               </p>
             </Section>
           </Enter>
@@ -175,6 +177,29 @@ export default function Page() {
           </Enter>
 
           <Enter duration={0.7} blurAmount={10} y={20} delay={0.75}>
+            <div id="run-it-yourself" className="scroll-mt-24">
+              <Section title="Run it yourself">
+                <ConnectLocal />
+                <p className="mt-4 text-sm text-sand-11">
+                  You need{" "}
+                  <a className="link-hover underline" href="https://nodejs.org">
+                    Node.js
+                  </a>{" "}
+                  22.13 or later and a free{" "}
+                  <a
+                    className="link-hover underline"
+                    href="https://opendata.businessportal.gr/register"
+                  >
+                    GEMI key
+                  </a>
+                  . Without the key you still get public contracts, payments,
+                  tenders and debts.
+                </p>
+              </Section>
+            </div>
+          </Enter>
+
+          <Enter duration={0.7} blurAmount={10} y={20} delay={0.9}>
             <Section title="Links">
               <div className="flex items-center gap-5 text-sm">
                 {LINKS.map(({ href, label }) => (
@@ -188,6 +213,12 @@ export default function Page() {
                     {label}
                   </a>
                 ))}
+                <Link
+                  className="link-hover link-hover--slide"
+                  href="/mitroo/privacy"
+                >
+                  Privacy
+                </Link>
               </div>
             </Section>
           </Enter>
