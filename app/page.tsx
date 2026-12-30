@@ -32,7 +32,13 @@ const CAREER: {
     title: "Fullstack Product Engineer",
     description:
       "Partnering with founders and early-stage startups to turn ideas into real web and SaaS products.",
-    entries: ["GC Partners", "We Build Products", "D1srupt1ve", "Air GmbH"],
+    entries: [
+      "HiAPI",
+      "GC Partners",
+      "We Build Products",
+      "D1srupt1ve",
+      "Air GmbH",
+    ],
   },
   {
     year: "2023",
@@ -70,6 +76,18 @@ const PROJECTS = [
     name: "mitroo",
     description: `Created an open-source MCP server and React widget for Greece's public registers (GEMI, KIMDIS,
 Diavgeia, AADE): company records, ownership, public contracts and payments.`,
+  },
+  {
+    href: "https://payeeverify.hiapi.com",
+    name: "PayeeVerify",
+    description: `Built a platform for HiAPI that collects payee details and checks bank accounts and account-holder
+names through several providers, with a public API and webhooks.`,
+  },
+  {
+    href: "https://revxp.hiapi.com",
+    name: "RevXP",
+    description: `Built a client referral platform for HiAPI, taking each referral from a partner's submission through
+anonymised proposals to the final deal and commission.`,
   },
   {
     href: "https://grail-ui.vercel.app",
