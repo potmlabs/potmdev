@@ -204,7 +204,7 @@ function Clients({ clients }: { clients: Client[] }) {
             <pre className="min-w-0 flex-1 overflow-x-auto p-4 leading-6 break-words whitespace-pre-wrap">
               <code>{code}</code>
             </pre>
-            <div className="p-1.5">
+            <div className="p-2">
               <CopyButton text={code} />
             </div>
           </div>
