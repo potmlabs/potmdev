@@ -184,12 +184,6 @@ export default function Page() {
                     {label}
                   </a>
                 ))}
-                <Link
-                  className="link-hover link-hover--slide"
-                  href="/mitroo/privacy"
-                >
-                  Privacy
-                </Link>
               </div>
             </Section>
           </Enter>
