@@ -1,13 +1,11 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 
 import { ConnectHosted, ConnectLocal } from "./connect"
-import widgetDark from "@/public/mitroo/widget-dark.png"
+import { Demo } from "./demo"
 import widgetLight from "@/public/mitroo/widget-light.png"
 import { Enter } from "@/components/satisui/enter"
 import { Section } from "@/components/section"
-import { cn } from "@/lib/utils"
 
 const title = "mitroo: Greek company data for AI assistants"
 const description =
@@ -40,6 +38,7 @@ export const metadata: Metadata = {
 
 const QUESTIONS = [
   "Who owns this company?",
+  "Which companies is this person involved in?",
   "What public contracts did it sign this year?",
   "What were its turnover and profit in recent years?",
   "Which cleaning tenders in Crete close this month?",
@@ -100,23 +99,7 @@ export default function Page() {
           </Enter>
 
           <Enter duration={0.7} blurAmount={10} y={20} delay={0.3}>
-            <div>
-              {[
-                { src: widgetLight, theme: "dark:hidden" },
-                { src: widgetDark, theme: "hidden dark:block" },
-              ].map(({ src, theme }) => (
-                <Image
-                  key={theme}
-                  src={src}
-                  alt="A company's page in the mitroo widget: its registration details, public contracts and payments, in Greek"
-                  sizes="(min-width: 704px) 672px, 100vw"
-                  className={cn(
-                    "h-auto w-full rounded-lg border border-sand-6",
-                    theme
-                  )}
-                />
-              ))}
-            </div>
+            <Demo />
           </Enter>
 
           <Enter duration={0.7} blurAmount={10} y={20} delay={0.45}>
