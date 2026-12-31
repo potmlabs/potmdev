@@ -54,9 +54,9 @@ const HOSTED_CLIENTS: Client[] = [
     code: HOSTED_URL,
     note: (
       <>
-        On the web, with a Business, Enterprise or Edu plan: open{" "}
+        On the web, with a Pro, Business, Enterprise or Edu plan: open{" "}
         <TextLink href="https://chatgpt.com/plugins">Plugins</TextLink>, choose
-        + → Add custom MCP server, paste the address and choose No
+        Add → Add custom MCP server, paste the address and choose No
         authentication.
       </>
     ),
