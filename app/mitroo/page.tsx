@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Roboto_Mono } from "next/font/google"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -8,6 +9,9 @@ import widgetLight from "@/public/mitroo/widget-light.png"
 import { Enter } from "@/components/satisui/enter"
 import { Section } from "@/components/section"
 import { cn } from "@/lib/utils"
+
+// The site's Geist Mono has no Greek letters.
+const greekMono = Roboto_Mono({ subsets: ["greek"] })
 
 const title = "mitroo: Greek company data for AI assistants"
 const description =
@@ -39,10 +43,19 @@ export const metadata: Metadata = {
 }
 
 const QUESTIONS = [
-  "Who owns this company?",
-  "What public contracts did it sign this year?",
-  "What were its turnover and profit in recent years?",
-  "Which cleaning tenders in Crete close this month?",
+  ["Who owns this company?", "Σε ποιον ανήκει αυτή η εταιρεία;"],
+  [
+    "What public contracts did it sign this year?",
+    "Τι δημόσιες συμβάσεις υπέγραψε φέτος;",
+  ],
+  [
+    "What were its turnover and profit in recent years?",
+    "Τι τζίρο και κέρδη είχε τα τελευταία χρόνια;",
+  ],
+  [
+    "Which cleaning tenders in Crete close this month?",
+    "Ποιοι διαγωνισμοί καθαριότητας στην Κρήτη λήγουν αυτόν τον μήνα;",
+  ],
 ]
 
 const REGISTERS = [
@@ -122,8 +135,19 @@ export default function Page() {
           <Enter duration={0.7} blurAmount={10} y={20} delay={0.45}>
             <Section title="What you can ask">
               <ul className="flex flex-col gap-3 text-sm">
-                {QUESTIONS.map((question) => (
-                  <li key={question}>{question}</li>
+                {QUESTIONS.map(([english, greek]) => (
+                  <li key={english}>
+                    {english}
+                    <span
+                      lang="el"
+                      className={cn(
+                        "mt-1 block text-sand-11",
+                        greekMono.className
+                      )}
+                    >
+                      {greek}
+                    </span>
+                  </li>
                 ))}
               </ul>
             </Section>
